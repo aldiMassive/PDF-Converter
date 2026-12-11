@@ -1,0 +1,22 @@
+{
+  "name": "pdf-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gabung, pisah, dan konversi file ke PDF. Seluruh proses berjalan di browser.",
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "dev": "npx serve . -l 3000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aldiMassive/PDF-Converter.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "mammoth": "^1.13.1",
+    "marked": "^12.0.2",
+    "pdf-lib": "^1.17.1",
+    "xlsx": "^0.18.5"
+  }
+}
