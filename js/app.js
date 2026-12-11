@@ -708,9 +708,23 @@ function shrinkTool(root) {
 }
 
 // ---------- tab ----------
-const tabs = ['merge', 'split', 'convert', 'shrink'];
+const tabs = ['merge', 'split', 'convert', 'shrink', 'edit'];
 const tools = { merge: mergeTool, split: splitTool, convert: convertTool, shrink: shrinkTool };
-for (const t of tabs) tools[t](document.getElementById('panel-' + t));
+for (const t of Object.keys(tools)) tools[t](document.getElementById('panel-' + t));
+
+// Editor berat (pdf.js + logika edit): dimuat saat tab dibuka pertama kali.
+let editorStarted = false;
+function startEditor() {
+  if (editorStarted) return;
+  editorStarted = true;
+  const panel = document.getElementById('panel-edit');
+  import('./editor.js')
+    .then((m) => m.editorTool(panel, { h, dropzone, progressBar, notes, resultsView, fmtBytes, pdfName, baseName, detect }))
+    .catch((e) => {
+      editorStarted = false;
+      panel.replaceChildren(h('p', { class: 'notes' }, 'Editor gagal dimuat: ' + (e.message || e)));
+    });
+}
 
 function select(name, focus) {
   for (const t of tabs) {
@@ -721,6 +735,8 @@ function select(name, focus) {
     document.getElementById('panel-' + t).hidden = !on;
     if (on && focus) tab.focus();
   }
+  document.querySelector('main').classList.toggle('wide', name === 'edit' && !!document.querySelector('#panel-edit .ed:not([hidden])'));
+  if (name === 'edit') startEditor();
   history.replaceState(null, '', '#' + name);
 }
 document.querySelector('.tabs').addEventListener('click', (e) => {

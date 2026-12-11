@@ -227,9 +227,15 @@ async function shrinkImages(src, name, step, onStatus) {
 }
 
 // ---------- tahap 2: halaman jadi gambar ----------
-async function rasterizePages(src, name, step, onStatus) {
+export async function loadPdfjs() {
   await libs.pdfjs();
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.js', import.meta.url).href;
+  return pdfjsLib;
+}
+
+export async function rasterizePages(src, name, step, onStatus) {
+  await libs.pdf();
+  await loadPdfjs();
   const pdf = await pdfjsLib.getDocument({ data: src.slice() }).promise;
   try {
     const out = await PDFLib.PDFDocument.create();
