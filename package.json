@@ -5,7 +5,7 @@
   "description": "Gabung, pisah, dan konversi file ke PDF. Seluruh proses berjalan di browser.",
   "scripts": {
     "vendor": "node scripts/vendor.js",
-    "dev": "npx serve . -l 3000"
+    "dev": "npx serve . -l 2000"
   },
   "repository": {
     "type": "git",

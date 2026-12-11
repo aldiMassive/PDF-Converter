@@ -14,7 +14,7 @@ Setiap hasil punya tombol **Unduh** (dan **Lihat** untuk membukanya di tab baru)
 ## Menjalankan lokal
 
 ```sh
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:2000
 ```
 
 Atau layani folder ini dengan server statis apa pun. Jangan buka `index.html` langsung lewat `file://`, karena ES module dan Web Worker butuh `http(s)`.
