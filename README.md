@@ -1,6 +1,6 @@
 # PDF Tools
 
-Gabung, pisah, dan konversi file ke PDF. Semuanya berjalan di browser, tanpa server dan tanpa upload.
+Gabung, pisah, konversi, dan perkecil file PDF. Semuanya berjalan di browser, tanpa server dan tanpa upload.
 Situs ini murni statis: tidak ada langkah build.
 
 ## Fitur
@@ -8,6 +8,7 @@ Situs ini murni statis: tidak ada langkah build.
 - **Gabung**: PDF dan file lain (gambar, Word, Excel, CSV, HTML, Markdown, teks) digabung jadi satu PDF. Urutan bisa diubah dengan drag atau tombol panah.
 - **Pisah**: ambil rentang halaman (`1-3, 5, 8-`), bagi per N halaman, atau satu file per halaman. Hasil banyak file bisa diunduh sebagai ZIP.
 - **Konversi ke PDF**: tiap file menjadi satu PDF. Ada pilihan ukuran halaman (A4, Letter, sesuai gambar) dan margin.
+- **Perkecil**: kurangi ukuran PDF sekitar 20%, 50%, atau 75% (file non-PDF dikonversi dulu). Bertahap dari yang paling halus: gambar di dalam PDF dikompres ulang (JPEG dan PNG/Flate 8-bit RGB/abu-abu; teks tetap teks), lalu bila target belum tercapai dan opsinya dicentang, tiap halaman dijadikan gambar JPEG lewat pdf.js (teks tidak bisa dipilih lagi). Berhenti di tahap pertama yang memenuhi target. Persentase adalah target: PDF teks murni biasanya tidak bisa diperkecil tanpa dijadikan gambar, dan hasil terkecil yang berhasil tetap diberikan.
 
 Setiap hasil punya tombol **Unduh** (dan **Lihat** untuk membukanya di tab baru).
 
@@ -33,8 +34,9 @@ js/app.js        UI: tab, dropzone, daftar file, tombol unduh
 js/worker.js     Web Worker: merge, split, zip (pdf-lib + fflate)
 js/convert.js    deteksi tipe file + konversi tiap format ke PDF
 js/render.js     mesin layout: HTML/teks/tabel -> halaman PDF vektor
+js/shrink.js     perkecil PDF: kompres ulang gambar, atau halaman jadi gambar (pdf.js)
 js/lib.js        loader library vendor (dimuat saat dibutuhkan)
-vendor/          pdf-lib, fflate, marked, mammoth, SheetJS (sudah di-commit)
+vendor/          pdf-lib, fflate, marked, mammoth, SheetJS, pdf.js (sudah di-commit)
 scripts/vendor.js  salin build library dari node_modules ke vendor/
 ```
 

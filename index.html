@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Tools — gabung, pisah, konversi ke PDF</title>
+  <title>PDF Tools — gabung, pisah, konversi, perkecil PDF</title>
   <meta name="description" content="Gabung, pisah, dan konversi file ke PDF langsung di browser. File tidak diunggah ke server.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231a1a1a'/%3E%3Cpath d='M4 3h5l3 3v7H4z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -20,17 +20,20 @@
       <button role="tab" id="tab-merge" aria-controls="panel-merge" aria-selected="true">Gabung</button>
       <button role="tab" id="tab-split" aria-controls="panel-split" aria-selected="false" tabindex="-1">Pisah</button>
       <button role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1">Konversi ke PDF</button>
+      <button role="tab" id="tab-shrink" aria-controls="panel-shrink" aria-selected="false" tabindex="-1">Perkecil</button>
     </div>
 
     <section id="panel-merge" role="tabpanel" aria-labelledby="tab-merge" tabindex="0"></section>
     <section id="panel-split" role="tabpanel" aria-labelledby="tab-split" tabindex="0" hidden></section>
     <section id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" tabindex="0" hidden></section>
+    <section id="panel-shrink" role="tabpanel" aria-labelledby="tab-shrink" tabindex="0" hidden></section>
 
     <details class="about">
       <summary>Format yang didukung dan batasannya</summary>
       <ul>
         <li><b>Gabung / Pisah:</b> PDF. Gabung juga menerima semua format di bawah (dikonversi dulu, lalu digabung sesuai urutan).</li>
         <li><b>Konversi:</b> gambar (JPG, PNG, WebP, GIF, BMP, AVIF, SVG), Word (.docx), Excel (.xlsx, .xls, .ods), CSV/TSV, HTML, Markdown, dan file teks apa pun (.txt, .log, .json, kode, dll).</li>
+        <li><b>Perkecil:</b> PDF (atau file lain yang dikonversi dulu). Gambar di dalam PDF dikompres ulang; bila target 20% / 50% / 75% belum tercapai, halaman bisa dijadikan gambar (teks tidak bisa dipilih lagi). Hasilnya berupa target, bukan jaminan.</li>
         <li>Dokumen dirender ulang, bukan disalin persis: tata letak tampilan asli (font, warna, CSS, header/footer) tidak ikut terbawa. Isi, judul, daftar, tabel, tautan, dan gambar tetap ada.</li>
         <li>Font memakai font standar PDF, jadi hanya karakter Latin yang tampil. Karakter lain (mis. CJK, emoji) diganti tanda tanya dan kamu diberi tahu.</li>
         <li>PDF yang dilindungi password tidak bisa diproses. Format .doc, .ppt/.pptx, .rtf, TIFF, dan HEIC belum didukung.</li>

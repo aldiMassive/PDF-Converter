@@ -26,4 +26,6 @@ export const libs = {
   marked: () => loadScript('marked.min.js'),
   mammoth: () => loadScript('mammoth.min.js'),
   xlsx: () => loadScript('xlsx.mini.min.js'),
+  fflate: () => loadScript('fflate.js'),
+  pdfjs: () => loadScript('pdf.min.js'),
 };

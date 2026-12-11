@@ -9,6 +9,8 @@ const files = {
   'marked/lib/marked.umd.js': 'marked.min.js',
   'mammoth/mammoth.browser.min.js': 'mammoth.min.js',
   'xlsx/dist/xlsx.mini.min.js': 'xlsx.mini.min.js',
+  'pdfjs-dist/build/pdf.min.js': 'pdf.min.js',
+  'pdfjs-dist/build/pdf.worker.min.js': 'pdf.worker.min.js',
 };
 
 const out = path.join(__dirname, '..', 'vendor');

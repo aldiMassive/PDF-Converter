@@ -1,4 +1,5 @@
 import { detect, convertToPdf, KIND_LABEL, baseName } from './convert.js';
+import { shrinkPdf } from './shrink.js';
 
 // ---------- util ----------
 function h(tag, attrs, ...kids) {
@@ -157,6 +158,7 @@ function resultsView(container) {
       container.append(
         h('div', { class: 'result' },
           h('span', { class: 'name', title: o.name }, o.name),
+          o.note ? h('span', { class: 'meta' }, o.note) : null,
           h('span', { class: 'size' }, fmtBytes(o.blob.size)),
           h('a', { class: 'view', href: url, target: '_blank', rel: 'noopener' }, 'Lihat'),
           h('a', { class: 'btn small', href: url, download: o.name }, 'Unduh')
@@ -572,9 +574,142 @@ function convertTool(root) {
   });
 }
 
+// ---------- alat: perkecil ----------
+function shrinkTool(root) {
+  let items = [];
+  let uid = 0;
+  let busy = false;
+
+  const noteBox = h('ul', { class: 'notes', hidden: true });
+  const noteApi = notes(noteBox);
+  const list = h('ol', { class: 'files', hidden: true });
+  const opts = pageOptions();
+  const optsWrap = h('div', { hidden: true }, h('p', { class: 'hint' }, 'Pengaturan untuk file non-PDF (dikonversi ke PDF dulu, lalu diperkecil):'), opts.el);
+  const radio = (v, checked) => h('input', { type: 'radio', name: 'shrink-pct', value: v, checked });
+  const allow = h('input', { type: 'checkbox', checked: true });
+  const runBtn = h('button', { class: 'btn', type: 'button' }, 'Perkecil');
+  const clearBtn = h('button', { class: 'btn secondary', type: 'button' }, 'Kosongkan');
+  const prog = progressBar();
+  const resBox = h('div', { class: 'results' });
+  const results = resultsView(resBox);
+  const controls = h('div', { hidden: true, style: 'display:grid;gap:16px' },
+    optsWrap,
+    h('fieldset', { class: 'choice' },
+      h('legend', {}, 'Kurangi ukuran sebesar'),
+      h('label', {}, radio('20'), 'Sekitar 20% — kualitas nyaris sama'),
+      h('label', {}, radio('50', true), 'Sekitar 50% — seimbang'),
+      h('label', {}, radio('75'), 'Sekitar 75% — paling kecil, kualitas gambar turun')),
+    h('label', { class: 'check' }, allow, 'Boleh mengubah halaman menjadi gambar bila target belum tercapai (teks tidak bisa dipilih/dicari lagi)'),
+    h('p', { class: 'hint' }, 'Persentase adalah target, bukan jaminan: PDF yang isinya hanya teks sulit diperkecil tanpa menjadikannya gambar. Hasil terkecil yang berhasil dicapai tetap diberikan.'),
+    h('div', { class: 'actions' }, runBtn, clearBtn));
+
+  const dz = dropzone({
+    multiple: true,
+    title: 'Pilih file atau tarik ke sini',
+    hint: 'PDF, atau file lain (gambar, Word, Excel, CSV, HTML, Markdown, teks) yang akan dijadikan PDF lalu diperkecil.',
+    onFiles: addFiles,
+  });
+  root.append(dz, noteBox, list, controls, prog.el, resBox);
+
+  async function addFiles(files) {
+    if (busy) return;
+    const rejected = [];
+    for (const f of files) {
+      const d = await detect(f);
+      if (d.error) rejected.push(`${f.name}: ${d.error}`);
+      else items.push({ id: ++uid, file: f, kind: d.kind, status: '', failed: false });
+    }
+    noteApi.show(rejected);
+    results.clear();
+    render();
+  }
+
+  function render() {
+    list.hidden = controls.hidden = !items.length;
+    optsWrap.hidden = !items.some((x) => x.kind !== 'pdf');
+    list.replaceChildren(
+      ...items.map((it, i) =>
+        h('li', { class: 'file' },
+          h('span', { class: 'idx' }, i + 1),
+          h('span', { class: 'name', title: it.file.name }, it.file.name),
+          h('span', { class: 'row-actions' },
+            h('button', { class: 'icon-btn', type: 'button', 'aria-label': `Hapus ${it.file.name}`, disabled: busy, onclick: () => { items = items.filter((x) => x !== it); render(); } }, '×')),
+          h('span', { class: 'meta' },
+            h('span', { class: 'tag' }, KIND_LABEL[it.kind] || it.kind),
+            fmtBytes(it.file.size),
+            it.status ? h('span', { class: it.failed ? 'err' : '' }, ' · ' + it.status) : null))
+      )
+    );
+    runBtn.disabled = busy || !items.length;
+    clearBtn.disabled = busy;
+  }
+
+  clearBtn.addEventListener('click', () => { items = []; noteApi.show([]); results.clear(); prog.done(''); render(); });
+
+  runBtn.addEventListener('click', async () => {
+    busy = true;
+    results.clear();
+    noteApi.show([]);
+    items.forEach((it) => { it.status = ''; it.failed = false; });
+    render();
+    const t0 = performance.now();
+    const percent = +root.querySelector('input[name="shrink-pct"]:checked').value;
+    const o = opts.get();
+    const outs = [];
+    const warnings = [];
+    const used = new Set();
+    let sumBefore = 0;
+    let sumAfter = 0;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const setStatus = (m) => { it.status = m; prog.set(i / items.length, `${i + 1}/${items.length} ${it.file.name}: ${m}`); };
+      setStatus('memproses…');
+      render();
+      await new Promise((r) => setTimeout(r));
+      try {
+        let bytes;
+        if (it.kind === 'pdf') bytes = new Uint8Array(await it.file.arrayBuffer());
+        else {
+          const r = await convertToPdf(it.file, it.kind, o, setStatus);
+          r.warnings.forEach((w) => warnings.push(`${it.file.name}: ${w}`));
+          bytes = r.bytes;
+        }
+        const r = await shrinkPdf(bytes, it.file.name, percent, { allowRaster: allow.checked }, setStatus);
+        let name = pdfName(baseName(it.file.name) + '_kecil', 'dokumen_kecil');
+        for (let n = 2; used.has(name); n++) name = pdfName(baseName(it.file.name) + `_kecil (${n})`, 'dokumen_kecil');
+        used.add(name);
+        const cut = Math.round((1 - r.after / r.before) * 100);
+        const how = { gambar: 'gambar dikompres ulang', halaman: 'halaman dijadikan gambar', asli: 'tidak bisa diperkecil lagi' }[r.method];
+        let note = `${fmtBytes(r.before)} → ${fmtBytes(r.after)} (−${cut}%) · ${how}`;
+        if (it.kind !== 'pdf') note = 'dari PDF hasil konversi: ' + note;
+        outs.push({ name, blob: new Blob([r.bytes], { type: 'application/pdf' }), note });
+        sumBefore += r.before;
+        sumAfter += r.after;
+        it.status = r.met ? 'selesai' : `target ${percent}% belum tercapai`;
+        if (!r.met) {
+          warnings.push(`${it.file.name}: target ${percent}% belum tercapai (hasil −${cut}%).${allow.checked ? '' : ' Centang opsi mengubah halaman menjadi gambar untuk hasil lebih kecil.'}`);
+        }
+      } catch (e) {
+        it.failed = true;
+        it.status = 'gagal';
+        warnings.push(`${it.file.name}: ${e.message || e}`);
+        console.error(e);
+      }
+    }
+    prog.done('');
+    if (outs.length) {
+      const total = Math.round((1 - sumAfter / sumBefore) * 100);
+      results.show(outs, `Selesai: ${plural(outs.length, 'file')} dari ${items.length}, ${fmtBytes(sumBefore)} → ${fmtBytes(sumAfter)} (−${total}%), ${fmtTime(performance.now() - t0)}`);
+    }
+    noteApi.show(warnings, !items.some((x) => x.failed));
+    busy = false;
+    render();
+  });
+}
+
 // ---------- tab ----------
-const tabs = ['merge', 'split', 'convert'];
-const tools = { merge: mergeTool, split: splitTool, convert: convertTool };
+const tabs = ['merge', 'split', 'convert', 'shrink'];
+const tools = { merge: mergeTool, split: splitTool, convert: convertTool, shrink: shrinkTool };
 for (const t of tabs) tools[t](document.getElementById('panel-' + t));
 
 function select(name, focus) {
