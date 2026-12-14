@@ -106,7 +106,7 @@ const ageOk = (birth, ref, min, max) => {
 // ---------- ekstraksi isi berkas ----------
 function findName(text) {
   const t = clean(text);
-  const m = /\b(?:Nama|Name)(?:\s+Lengkap)?(?:\s+Mahasiswa)?(?:\s+Pelamar)?\s*[:：]\s*([A-Za-z][A-Za-z.,'’ -]{2,60}?)(?=\s+(?:Tempat|Tanggal|NIM|NPM|NIK|No\b|Nomor|Program|Fakultas|Jenis|Lahir|Jabatan|Umur|Usia|Alamat|Pekerjaan|Instansi)\b|\n|$)/i.exec(t);
+  const m = /\b(?:Nama|Name)(?:\s+Lengkap)?(?:\s+Mahasiswa)?(?:\s+Pelamar)?\s*[:：]\s*([A-Za-z][A-Za-z.,'’ -]{2,60}?)(?=\s+(?:Tempat|Tanggal|NIM|NPM|NIK|No\b|Nomor|Program|Fakultas|Jenis|Lahir|Jabatan|Umur|Usia|Alamat|Pekerjaan|Instansi|Tahun|Angkatan|Semester|Status|Kelas|Masuk)\b|\n|$)/i.exec(t);
   return m ? m[1].trim().replace(/[,.\s]+$/, '') : null;
 }
 function findBirth(text) {
@@ -124,15 +124,38 @@ function findIpk(text) {
   const re = /(?:\bIPK\b|Indeks\s+Prestasi\s+Kumulatif|Cumulative\s+(?:Grade\s+Point\s+Average|GPA)|Grade\s+Point\s+Average|\bGPA\b)[^0-9\n]{0,40}([0-4][.,]\d{1,2})\b/gi;
   let last = null;
   for (const m of t.matchAll(re)) last = parseFloat(m[1].replace(',', '.'));
-  return last;
+  if (last != null) return last;
+  // Transkrip yang menulis IPK sebagai pecahan: "IPK = Jumlah (Kredit x Nilai) 498.25 / Jumlah Kredit 137 = 3.64".
+  // OCR bisa merusak huruf "IPK" dan tanda "=", jadi yang dipercaya adalah angkanya: jumlah (kredit x nilai) dibagi
+  // jumlah kredit harus sama dengan IPK yang tercetak. Bila angkanya saling bertentangan, IPK dianggap tidak terbaca.
+  const val = (s) => parseFloat(String(s).replace(',', '.'));
+  const lastOf = (rx) => [...t.matchAll(rx)].pop() || null;
+  const num = lastOf(/Kredit\s*[xX×]\s*Nilai\)?\D{0,4}(\d{2,4}[.,]\d{1,2})/gi);
+  const den = lastOf(/Jum\w{2,3}\s+Kredit\D{0,6}(\d{2,3})\b(?:\D{0,6}([0-4][.,]\d{1,2})\b)?/gi);
+  const eq = lastOf(/\bI?PK\b[\s\S]{0,200}?=\s*([0-4][.,]\d{1,2})\b/gi);
+  const stated = eq ? val(eq[1]) : den && den[2] ? val(den[2]) : null;
+  if (num && den) {
+    const calc = val(num[1]) / parseInt(den[1], 10);
+    if (!(calc >= 0 && calc <= 4)) return null;
+    if (stated == null) return Math.round(calc * 100) / 100;
+    return Math.abs(calc - stated) <= 0.011 ? stated : null;
+  }
+  return eq ? stated : null;
 }
 const STRIP_LEVEL = /^(?:S ?1|SARJANA|STRATA ?(?:1|SATU)|PROGRAM STUDI|PRODI)\s+/;
-function prodiCandidates(text) {
+function prodiCandidates(text, allowed = []) {
   const t = clean(text);
   const re = /(?:Program\s+Studi|Prog\.?\s*Studi|Prodi|Study\s+Program(?:me)?|Jurusan|Major)\s*[:：-]?\s*([A-Za-z][A-Za-z0-9 ()&'’,./-]{2,80}?)(?=\s+(?:Jenjang|Fakultas|Faculty|Strata|Tanggal|Tempat|Nomor|No\b|NIM|NPM|Akreditasi|Gelar|Predikat|IPK|Level|Degree|Jenis|Lulus|Tahun|Angkatan)\b|\n|$)/gi;
   const out = [];
   for (const m of t.matchAll(re)) {
     let c = norm(m[1]);
+    // "Fakultas/Program Studi : Teknik/" lalu nama prodi di baris berikutnya (kolom kiri baris itu bisa ikut terbaca).
+    if (/\/\s*$/.test(m[1])) {
+      const lines = t.slice(m.index + m[0].length).split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 2);
+      const tail = lines.map((l) => l.replace(/^[A-Za-z][A-Za-z /]{1,40}[:：]\s*\S+\s+(?=\S)/, ''));
+      const hit = [...allowed].sort((a, b) => b.length - a.length).find((a) => tail.some((l) => hasPhrase(l, a)));
+      c = hit || norm(tail[0] || '') || c;
+    }
     for (let i = 0; i < 2; i++) c = c.replace(STRIP_LEVEL, '');
     c = c.replace(/\s(?:S ?1|SARJANA)$/, '').trim();
     if (c) out.push(c);
@@ -151,7 +174,7 @@ function matchProdi(cand, allowed) {
   return best;
 }
 function prodiResult(text, allowed, add, facts) {
-  const cands = prodiCandidates(text);
+  const cands = prodiCandidates(text, allowed);
   let pick = null;
   const rank = { exact: 4, near: 3, none: 2, garbled: 1 };
   for (const c of cands) {
@@ -200,7 +223,32 @@ async function ocr(source, label, report) {
   const w = await getOcr();
   ocrReport = (m) => report(`OCR ${label}: ${m.status}${m.progress ? ' ' + Math.round(m.progress * 100) + '%' : ''}`);
   const r = await w.recognize(source);
-  return { text: r.data.text || '', conf: typeof r.data.confidence === 'number' ? r.data.confidence : null };
+  return { text: r.data.text || '', conf: typeof r.data.confidence === 'number' ? r.data.confidence : null, words: r.data.words || [] };
+}
+// Rumus IPK berbentuk pecahan sering terbaca rusak pada OCR satu halaman. Bila kata IPK ada tetapi nilainya tidak,
+// area di sekitarnya dibaca ulang sebagai satu blok.
+async function ocrIpkArea(canvas, words, label, report) {
+  const ok = (x) => x && x.bbox;
+  const w = words.find((x) => ok(x) && /^I?PK\W?$/i.test(String(x.text).trim()))
+    || words.find((x, i) => ok(x) && /^Jumlah$/i.test(String(x.text).trim()) && words[i + 1] && /Kredit/i.test(words[i + 1].text));
+  if (!w) return '';
+  const left = Math.max(0, Math.floor(w.bbox.x0) - 140);
+  const top = Math.max(0, Math.floor(w.bbox.y0) - 60);
+  const rectangle = { left, top, width: Math.min(canvas.width - left, 1100), height: Math.min(canvas.height - top, 240) };
+  const wk = await getOcr();
+  ocrReport = (m) => report(`OCR ${label}: baris IPK ${m.status}`);
+  try {
+    await wk.setParameters({ tessedit_pageseg_mode: '6' });
+    const r = await wk.recognize(canvas, { rectangle });
+    return r.data.text || '';
+  } finally {
+    await wk.setParameters({ tessedit_pageseg_mode: '3' });
+  }
+}
+async function ocrPage(source, canvas, label, report) {
+  const r = await ocr(source, label, report);
+  if (/\bI?PK\b|Jumlah\s*\(?\s*Kredit/i.test(r.text) && findIpk(r.text) == null) r.text += '\n' + (await ocrIpkArea(canvas, r.words, label, report));
+  return r;
 }
 function colorFrac(canvas) {
   const w = Math.min(420, canvas.width);
@@ -264,7 +312,8 @@ async function readOne(file, report) {
           const n = Math.min(MAX_OCR_PAGES, doc.numPages);
           text = '';
           for (let i = 1; i <= n; i++) {
-            const r = await ocr(await renderPage(doc, i, 1800), `halaman ${i}/${n}`, report);
+            const canvas = await renderPage(doc, i, 1800);
+            const r = await ocrPage(canvas, canvas, `halaman ${i}/${n}`, report);
             text += r.text + '\n';
             if (r.conf != null) confs.push(r.conf);
           }
@@ -284,7 +333,7 @@ async function readOne(file, report) {
       res.nPages = 1;
       res.color = colorFrac(c);
       res.source = 'ocr';
-      const r = await ocr(file, 'gambar', report);
+      const r = await ocrPage(file, c, 'gambar', report);
       res.text = r.text;
       res.conf = r.conf;
     }
