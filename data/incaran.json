@@ -1,0 +1,159 @@
+{
+ "snapshot": "2026-12-14",
+ "sumber": {
+  "bkn": "https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285 (baris Mahkamah Agung RI, Penata Kelola Sistem dan Teknologi Informasi; tidak diubah)",
+  "pengumuman": "Pengumuman Mahkamah Agung RI Nomor 34/SEK/PENG.KP1.1.2/XI/2026 tanggal 27 November 2026"
+ },
+ "pengumuman": {
+  "nomor": "34/SEK/PENG.KP1.1.2/XI/2026",
+  "daftarBuka": "2026-11-27",
+  "daftarTutup": "2026-12-21",
+  "hasilAdministrasi": "5 s.d. 8 Januari 2027",
+  "usiaMin": 18,
+  "usiaMax": 35,
+  "ipkMin": 2.75,
+  "tambahanDokumen": [
+   {
+    "jenis": "ijazah",
+    "teks": "Ijazah asli sesuai dengan jabatan yang dilamar, scan berwarna. Surat keterangan kelulusan atau ijazah sementara tidak dapat diterima. (Pengumuman Bab V.B.1.a.1 dan Bab IV no. 19)"
+   },
+   {
+    "jenis": "akreditasi",
+    "teks": "Surat akreditasi, surat keterangan akreditasi, atau tangkapan layar PDDIKTI/BAN-PT untuk akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan, dibuktikan dengan tanggal kelulusan di ijazah. (Pengumuman Bab V.B.1.a.2)"
+   }
+  ],
+  "nanti": [
+   "Sertifikat bahasa Inggris (TOEFL ITP/PBT 450, iBT 45, atau IELTS 5.0; diterbitkan paling lama 2 tahun sebelum tanggal pendaftaran) tidak diunggah saat pendaftaran. Dilengkapi setelah lulus SKD sebagai Certificate of Achievement, dibawa saat SKB, dan diunggah ke rekrutmen.mahkamahagung.go.id/cpns2026. (Bab IV no. 16 dan Bab V.B.5)"
+  ],
+  "pernyataan": [
+   "Warga negara Indonesia, setia kepada Pancasila, UUD 1945, dan NKRI. (Bab IV no. 1)",
+   "Tidak pernah dipidana penjara berdasarkan putusan berkekuatan hukum tetap karena tindak pidana dengan pidana penjara 2 tahun atau lebih. (no. 3)",
+   "Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai PNS, PPPK, TNI, Polri, atau pegawai swasta. (no. 4)",
+   "Tidak berkedudukan sebagai calon PNS, PNS, prajurit TNI, atau anggota Polri. (no. 5)",
+   "Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis. (no. 6)",
+   "Sehat jasmani dan rohani sesuai persyaratan jabatan. (no. 8)",
+   "Berkelakuan baik dan tidak memiliki ketergantungan narkotika dan obat-obatan terlarang. (no. 9)",
+   "Tidak mengajukan mutasi dari satuan kerja sampai memiliki masa kerja 5 tahun sebagai PNS. (no. 20)",
+   "Bersedia ditempatkan di seluruh wilayah NKRI yang ditentukan Mahkamah Agung. (no. 21)"
+  ],
+  "disabilitas": "Formasi disabilitas: wajib surat keterangan dokter RS Pemerintah/Puskesmas yang menerangkan jenis dan derajat disabilitas serta menyatakan memenuhi syarat mengikuti seleksi, dan video 1 sampai 2 menit kegiatan sehari-hari secara mandiri (berjalan, mengetik dengan komputer, berkomunikasi) yang tautannya diinput di sscasn.bkn.go.id. (Bab V.B.9)",
+  "sertifikatBahasa": {
+   "itp": 450,
+   "ibt": 45,
+   "ielts": 5,
+   "tahun": 2
+  },
+  "bersyarat": [
+   "Lulusan perguruan tinggi luar negeri: surat keputusan penyetaraan ijazah asli, serta penyetaraan transkrip dan konversi nilai IPK dari kementerian yang membidangi pendidikan tinggi (IPK minimal 2,75). (Bab IV no. 14 dan Bab V.B.1.a.1, V.B.2)",
+   "Penyandang disabilitas (formasi disabilitas): surat keterangan dokter RS Pemerintah/Puskesmas dan video 1 sampai 2 menit. (Bab V.B.9)",
+   "Putra/putri Papua (formasi Papua, tidak tersedia untuk jabatan ini): akta kelahiran dan surat keterangan Kepala Desa/Kepala Suku. (Bab V.B.10)",
+   "Tidak berlaku untuk jabatan ini: STR (Perawat Terampil), surat keterangan belum menikah dan sertifikat bela diri (Pengadministrasi Perkantoran/Petugas Pengamanan Persidangan), dan tes TOEFL/IELTS dengan skor lebih tinggi untuk Analis Perkara/Calon Hakim."
+  ]
+ },
+ "data": [
+  {
+   "id": "71048d33-626f-4f08-a5a0-8adad177fdb1",
+   "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+   "nama_event": "Seleksi CASN Nasional 2026",
+   "rekrutmen_id": "2ebb3c68-e7db-11f1-961f-005056b4b9fa",
+   "instansi": "Mahkamah Agung RI",
+   "jenis_pengadaan": "CPNS",
+   "jenis_formasi": "UMUM",
+   "periode": 1,
+   "jabatan_kode": "JP4291350",
+   "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "group_pendidikan": "S-1/Sarjana",
+   "nama_pendidikan": "S-1 SISTEM INFORMASI | S-1 TEKNIK INFORMATIKA | S-1 KOMPUTER | S-1 ILMU KOMPUTER | S-1 TEKNOLOGI INFORMASI | S-1 INFORMATIKA",
+   "lokasi_formasi": "PSTI - MAHKAMAH AGUNG RI",
+   "is_disabilitas": "0",
+   "jumlah": 632,
+   "usia_min": 18,
+   "usia_max": 35,
+   "jobdesc": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan, dan pelaksanaan penyuluhan, pemantauan, pengendalian, pemanfaatan evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun",
+   "penghasilan_min": 7661700,
+   "penghasilan_max": 8295700,
+   "is_butuh_str": null,
+   "persyaratan": [
+    {
+     "id": "b026db9c-c81d-488d-9696-e7ed6f5abead",
+     "nama": "Surat keterangan sehat dari Dokter Pemerintah yang mencantumkan keterangan tinggi badan, berat badan, dan indeks massa tubuh yang dikeluarkan mulai tanggal pendaftaran",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    },
+    {
+     "id": "de367790-e980-11f1-bd99-005056b4a4bf",
+     "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    },
+    {
+     "id": "de3725a1-e980-11f1-bd99-005056b4a4bf",
+     "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    }
+   ]
+  },
+  {
+   "id": "c138c62d-efc9-4264-a447-b9cb74c36948",
+   "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+   "nama_event": "Seleksi CASN Nasional 2026",
+   "rekrutmen_id": "2ebb3c68-e7db-11f1-961f-005056b4b9fa",
+   "instansi": "Mahkamah Agung RI",
+   "jenis_pengadaan": "CPNS",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "periode": 1,
+   "jabatan_kode": "JP4291350",
+   "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "group_pendidikan": "S-1/Sarjana",
+   "nama_pendidikan": "S-1 SISTEM INFORMASI | S-1 TEKNIK INFORMATIKA | S-1 KOMPUTER | S-1 ILMU KOMPUTER | S-1 TEKNOLOGI INFORMASI | S-1 INFORMATIKA",
+   "lokasi_formasi": "PSTI - MAHKAMAH AGUNG RI",
+   "is_disabilitas": "0",
+   "jumlah": 84,
+   "usia_min": 18,
+   "usia_max": 35,
+   "jobdesc": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan, dan pelaksanaan penyuluhan, pemantauan, pengendalian, pemanfaatan evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun",
+   "penghasilan_min": 7661700,
+   "penghasilan_max": 8295700,
+   "is_butuh_str": null,
+   "persyaratan": [
+    {
+     "id": "b026db9c-c81d-488d-9696-e7ed6f5abead",
+     "nama": "Surat keterangan sehat dari Dokter Pemerintah yang mencantumkan keterangan tinggi badan, berat badan, dan indeks massa tubuh yang dikeluarkan mulai tanggal pendaftaran",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    },
+    {
+     "id": "de367790-e980-11f1-bd99-005056b4a4bf",
+     "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    },
+    {
+     "id": "de3725a1-e980-11f1-bd99-005056b4a4bf",
+     "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+     "mandatory": 1,
+     "jenis_formasi_id": null,
+     "jenis_formasi_nama": null,
+     "jabatan_id": null,
+     "lokasi_formasi_id": null
+    }
+   ]
+  }
+ ]
+}

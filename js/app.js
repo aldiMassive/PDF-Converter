@@ -708,21 +708,26 @@ function shrinkTool(root) {
 }
 
 // ---------- tab ----------
-const tabs = ['merge', 'split', 'convert', 'shrink', 'edit'];
+const tabs = ['merge', 'split', 'convert', 'shrink', 'edit', 'check'];
 const tools = { merge: mergeTool, split: splitTool, convert: convertTool, shrink: shrinkTool };
 for (const t of Object.keys(tools)) tools[t](document.getElementById('panel-' + t));
 
-// Editor berat (pdf.js + logika edit): dimuat saat tab dibuka pertama kali.
-let editorStarted = false;
-function startEditor() {
-  if (editorStarted) return;
-  editorStarted = true;
-  const panel = document.getElementById('panel-edit');
-  import('./editor.js')
-    .then((m) => m.editorTool(panel, { h, dropzone, progressBar, notes, resultsView, fmtBytes, pdfName, baseName, detect }))
+// Alat berat dimuat saat tabnya dibuka pertama kali.
+const lazy = {
+  edit: ['./editor.js', 'editorTool'],
+  check: ['./check.js', 'checkTool'],
+};
+const started = new Set();
+function startLazy(name) {
+  if (!lazy[name] || started.has(name)) return;
+  started.add(name);
+  const panel = document.getElementById('panel-' + name);
+  const [file, fn] = lazy[name];
+  import(file)
+    .then((m) => m[fn](panel, { h, dropzone, progressBar, notes, resultsView, fmtBytes, pdfName, baseName, detect }))
     .catch((e) => {
-      editorStarted = false;
-      panel.replaceChildren(h('p', { class: 'notes' }, 'Editor gagal dimuat: ' + (e.message || e)));
+      started.delete(name);
+      panel.replaceChildren(h('p', { class: 'notes' }, 'Gagal memuat: ' + (e.message || e)));
     });
 }
 
@@ -736,7 +741,7 @@ function select(name, focus) {
     if (on && focus) tab.focus();
   }
   document.querySelector('main').classList.toggle('wide', name === 'edit' && !!document.querySelector('#panel-edit .ed:not([hidden])'));
-  if (name === 'edit') startEditor();
+  startLazy(name);
   history.replaceState(null, '', '#' + name);
 }
 document.querySelector('.tabs').addEventListener('click', (e) => {

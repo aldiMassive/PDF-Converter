@@ -25,6 +25,7 @@
       <button role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1">Konversi</button>
       <button role="tab" id="tab-shrink" aria-controls="panel-shrink" aria-selected="false" tabindex="-1">Perkecil</button>
       <button role="tab" id="tab-edit" aria-controls="panel-edit" aria-selected="false" tabindex="-1">Edit</button>
+      <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Cek formasi</button>
     </div>
 
     <section id="panel-merge" role="tabpanel" aria-labelledby="tab-merge" tabindex="0"></section>
@@ -32,12 +33,14 @@
     <section id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" tabindex="0" hidden></section>
     <section id="panel-shrink" role="tabpanel" aria-labelledby="tab-shrink" tabindex="0" hidden></section>
     <section id="panel-edit" role="tabpanel" aria-labelledby="tab-edit" tabindex="0" hidden></section>
+    <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" tabindex="0" hidden></section>
 
     <details class="about">
       <summary>Format yang didukung dan batasannya</summary>
       <ul>
         <li><b>Gabung / Pisah:</b> PDF. Gabung juga menerima semua format di bawah (dikonversi dulu, lalu digabung sesuai urutan).</li>
         <li><b>Konversi:</b> gambar (JPG, PNG, WebP, GIF, BMP, AVIF, SVG), Word (.docx), Excel (.xlsx, .xls, .ods), CSV/TSV, HTML, Markdown, dan file teks apa pun (.txt, .log, .json, kode, dll).</li>
+        <li><b>Cek formasi:</b> periksa berkas pendaftaran CPNS Mahkamah Agung 2026, formasi Penata Kelola Sistem dan Teknologi Informasi. Tiap berkas (ijazah, transkrip, bukti akreditasi, surat sehat, surat lamaran dan pernyataan, serta sertifikat bahasa Inggris yang dibuktikan setelah SKD) diunggah ke kolomnya sendiri, dibaca (dengan OCR untuk scan), dan diperiksa satu per satu terhadap syarat resmi, lalu dicocokkan antar berkas. Yang tidak bisa dibuktikan dari isi berkas ditandai belum terverifikasi. Ini pemeriksaan isi berkas, bukan keputusan panitia.</li>
         <li><b>Edit:</b> tambah teks, gambar, sorotan, kotak, dan coretan; ubah teks yang sudah ada; putar, hapus, urutkan, dan sisipkan halaman. Mengubah teks asli berarti menutup teks lama dengan kotak lalu menulis teks baru dengan font standar, jadi tampilannya bisa sedikit berbeda. Teks lama tetap ada di bawah kotak sampai kamu mengaktifkan "Ratakan" saat menyimpan.</li>
         <li><b>Perkecil:</b> PDF (atau file lain yang dikonversi dulu). Gambar di dalam PDF dikompres ulang; bila target 20% / 50% / 75% belum tercapai, halaman bisa dijadikan gambar (teks tidak bisa dipilih lagi). Hasilnya berupa target, bukan jaminan.</li>
         <li>Dokumen dirender ulang, bukan disalin persis: tata letak tampilan asli (font, warna, CSS, header/footer) tidak ikut terbawa. Isi, judul, daftar, tabel, tautan, dan gambar tetap ada.</li>
